@@ -1,0 +1,64 @@
+
+server:
+  port: 8081
+spring:
+  application:
+    name: openai
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+    chat:
+      client:
+        enabled: true
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+            schema: "classpath:/schema/schema-h2db.sql"
+    vectorstore:
+      qdrant:
+        initialize-schema: true
+        host: "127.0.0.1"
+        port: 6334
+        collection-name: "metafi"
+
+
+
+
+
+  datasource:
+    url: "jdbc:h2:file:~/chatmemory;AUTO_SERVER=rue"
+    driver-class-name: org.h2.Driver
+    username: "admin"
+    password: "123456"
+  jpa:
+    hibernate:
+      ddl-auto: update
+  docker:
+    compose:
+      stop:
+        command: "down"
+
+
+
+logging:
+  pattern:
+    console: "%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %msg%n"
+
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG
+    org.springframework.ai: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, mappings
+  info:
+    env:
+      enabled: true
+info:
+  app:
+    name: "App openAPI"
+    description: "Using Demo"
+    version: 1.0.1
